@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Campus Dashboard</title>
+  <link rel="stylesheet" href="labexp4.css">
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header class="site-header">
+    <div class="logo-container">
+      <span class="logo-icon">🎓</span>
+      <h1>Smart Campus</h1>
+    </div>
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#events">Events</a>
+      <a href="#clubs">Clubs</a>
+      <a href="#services">Services</a>
+    </nav>
+    <button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle dark/light mode">
+      🌙 <span class="toggle-text">Dark</span>
+    </button>
+  </header>
+
+  <!-- Main Dashboard Grid -->
+  <main class="dashboard-container">
+    <section class="dashboard-grid">
+      
+      <!-- Card 1: Campus Events -->
+      <article class="card">
+        <div class="card-header">
+          <h2>📅 Campus Events</h2>
+          <span class="badge active">Active</span>
+        </div>
+        <p>Annual Tech Fest 2026 is coming up next week with hackathons, robotics challenges, and keynote speakers.</p>
+        <button class="card-btn">View Schedule</button>
+      </article>
+
+      <!-- Card 2: Student Clubs -->
+      <article class="card">
+        <div class="card-header">
+          <h2>🎸 Student Clubs</h2>
+          <span class="badge">Recruiting</span>
+        </div>
+        <p>Join over 30+ technical and cultural clubs. Registrations for the Coding and Music clubs are now open.</p>
+        <button class="card-btn">Explore Clubs</button>
+      </article>
+
+      <!-- Card 3: Announcements -->
+      <article class="card urgent">
+        <div class="card-header">
+          <h2>📢 Announcements</h2>
+          <span class="badge alert">Important</span>
+        </div>
+        <p>Mid-semester examination schedules have been published. Check your student portal for room allocations.</p>
+        <button class="card-btn">Read Notice</button>
+      </article>
+
+      <!-- Card 4: Campus Services -->
+      <article class="card">
+        <div class="card-header">
+          <h2>🛠️ Campus Services</h2>
+          <span class="badge">24/7</span>
+        </div>
+        <p>Access library resources, book sports facilities, or submit maintenance requests online instantly.</p>
+        <button class="card-btn">Access Services</button>
+      </article>
+
+    </section>
+  </main>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const htmlElement = document.documentElement;
+
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = htmlElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+      htmlElement.setAttribute('data-theme', newTheme);
+      
+      // Update button icon & text
+      if (newTheme === 'dark') {
+        themeToggle.innerHTML = '☀️ <span class="toggle-text">Light</span>';
+      } else {
+        themeToggle.innerHTML = '🌙 <span class="toggle-text">Dark</span>';
+      }
+    });
+  </script>
+</body>
+</html>
